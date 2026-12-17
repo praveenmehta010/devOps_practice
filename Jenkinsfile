@@ -25,8 +25,13 @@ pipeline {
 
         stage('Deploy') {
             steps {
-                echo 'Deployment stage'
-                sh 'echo "Ready for deployment"'
+                 echo 'Deploying application to EC2'
+#                sh 'echo "Ready for deployment"'
+	         sh '''
+			ansible-playbook \
+			-i ansible/inventory.ini \
+			ansible/site.yaml
+			'''
             }
         }
     }
