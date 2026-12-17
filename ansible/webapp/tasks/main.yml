@@ -1,0 +1,23 @@
+#SPDX-License-Identifier: MIT-0
+---
+# tasks file for webapp
+
+# this one is simple version
+#- name: Deploy application HTML
+#  ansible.builtin.copy:
+#    src: "{{ playbook_dir }}/../app/index.html"
+#    dest: "{{ web_root }}/index.html"
+#    owner: "{{ web_user }}"
+#    group: "{{ web_group }}"
+#    mode: '0644'
+
+
+
+- name: Deploy application using Jinja2 template
+  ansible.builtin.template:
+    src: index.html.j2
+    dest: "{{ web_root }}/index.html"
+    owner: "{{ web_user }}"
+    group: "{{ web_group }}"
+    mode: '0644'
+

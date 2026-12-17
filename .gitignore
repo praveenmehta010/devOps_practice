@@ -20,3 +20,15 @@ credentials
 # OS files
 .DS_Store
 Thumbs.db
+
+
+# Sensitive credentials
+vault-pass.txt
+.vault_pass
+
+# Temporary files
+*.log
+*.tmp
+
+# Python
+__pycache__/

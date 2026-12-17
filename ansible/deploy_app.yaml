@@ -1,0 +1,23 @@
+
+---
+- name: Deploy web application
+  hosts: webservers
+  become: true
+  gather_facts: false
+
+
+  vars:
+   app_source: ../app/index.html
+   web_root: /usr/share/nginx/html
+   web_user: nginx
+   web_group: nginx
+
+  tasks:
+    - name: Copy application HTML to NGinx web root
+      ansible.builtin.copy:
+        src: "{{app_source}}"
+        dest: "{{web_root}}/index.html"
+        owner: "{{web_user}}"
+        group: "{{web_group}}"
+        mode: '0644'
+

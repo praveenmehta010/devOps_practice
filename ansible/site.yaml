@@ -1,0 +1,13 @@
+
+---
+- name: Configure and deploy web application
+  hosts: webservers
+  become: true
+  gather_facts: false
+
+  roles:
+    - role: nginx
+      tags: nginx
+
+    - role: webapp
+      tags: webapp

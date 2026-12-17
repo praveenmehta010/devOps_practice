@@ -1,0 +1,12 @@
+#SPDX-License-Identifier: MIT-0
+---
+# defaults file for webapp
+
+web_root: /usr/share/nginx/html
+web_user: nginx
+web_group: nginx
+
+
+# Variables for templet
+app_title: My DevOps Practice Application
+deployment_environment: Development

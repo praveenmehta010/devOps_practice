@@ -1,0 +1,17 @@
+---
+- name: Demonstrate Ansible error handlding
+  hosts: webservers
+  become: true
+  gather_facts: false
+
+
+  tasks:
+    - name: Run a command that will fail
+      ansible.builtin.command:
+        /bin/false
+      ignore_errors: true
+
+    - name: This will run even if there is error above
+      ansible.builtin.debug:
+        msg: "This message confirm that error handeling is working"
+

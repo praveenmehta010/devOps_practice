@@ -1,0 +1,17 @@
+
+---
+- name: Learn Ansible loops
+  hosts: webservers
+  become: true
+  gather_facts: false
+
+  tasks:
+    - name: Create application directories
+      ansible.builtin.file:
+        path: "/opt/{{ item }}"
+        state: directory
+        mode: '0755'
+      loop:
+        - app1
+        - app2
+        - app3

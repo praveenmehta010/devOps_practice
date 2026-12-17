@@ -1,0 +1,23 @@
+
+---
+- name: Explore Ansible Facts
+  hosts: webservers
+  become: false
+  gather_facts: true
+
+  tasks:
+    - name: Display server hostname
+      ansible.builtin.debug:
+        msg: "Hostname: {{ ansible_facts['hostname'] }}"
+
+    - name: Display Linux distribution
+      ansible.builtin.debug:
+        msg: "OS: {{ ansible_facts['distribution'] }}"
+
+    - name: Display server IP
+      ansible.builtin.debug:
+        msg: "IP Address: {{ ansible_facts['default_ipv4']['address'] }}"
+
+    - name: Display total RAM
+      ansible.builtin.debug:
+        msg: "RAM: {{ ansible_facts['memtotal_mb'] }} MB"

@@ -1,0 +1,29 @@
+---
+- name: Demonstrate Ansible rescue
+  hosts: webservers
+  gather_facts: false
+
+  tasks:
+    - name: Demonstrate error recovery
+      block:
+        - name: Run a failing command
+          ansible.builtin.command: /bin/false
+
+        - name: This task will be skipped
+          ansible.builtin.debug:
+            msg: "This will not execute"
+
+      rescue:
+        - name: Handle the failure
+          ansible.builtin.debug:
+            msg: "The task failed, but we handled the error"
+
+      always:
+        - name: Always execute
+          ansible.builtin.debug:
+            msg: "This task runs regardless"
+
+
+# block -> try
+# rescue -> catch
+# always -> finally (This will no matter what)
