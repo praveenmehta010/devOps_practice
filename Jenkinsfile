@@ -26,7 +26,6 @@ pipeline {
         stage('Deploy') {
             steps {
                  echo 'Deploying application to EC2'
-#                sh 'echo "Ready for deployment"'
 	         sh '''
 			ansible-playbook \
 			-i ansible/inventory.ini \
