@@ -32,3 +32,19 @@ vault-pass.txt
 
 # Python
 __pycache__/
+
+
+# Jenkins
+jenkins-infrastructure/terraform/.terraform
+jenkins-infrastructure/ansible/inventory.ini
+
+# Jenkins infrastructure
+jenkins-infrastructure/terraform/.terraform/
+jenkins-infrastructure/terraform/*.tfstate
+jenkins-infrastructure/terraform/*.tfstate.*
+jenkins-infrastructure/terraform/*.tfvars
+jenkins-infrastructure/terraform/*.tfplan
+
+# AWS credentials
+.aws/
+

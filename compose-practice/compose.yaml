@@ -1,0 +1,31 @@
+services:
+
+  web:
+    image: nginx:latest
+    container_name: compose-web
+    ports:
+      - "8083:80"
+    depends_on:
+      database:
+        condition: service_healthy
+
+  database:
+    image: mysql:8
+    container_name: compose-db
+
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+
+    volumes:
+      - mysql-data:/var/lib/mysql
+
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p\"$${MYSQL_ROOT_PASSWORD}\" --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+volumes:
+  mysql-data:
